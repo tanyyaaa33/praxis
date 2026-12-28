@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Praxis
 
-## Getting Started
+Know what your engineering candidates can actually do.
 
-First, run the development server:
+Praxis is an intelligence layer for technical hiring. This version is the first usable workspace: a recruiter signs in, imports an applicant spreadsheet, and inspects sourced profiles. There is no overall candidate score.
+
+## What this version does
+
+- Recruiter account and a workspace
+- Google Sheets and CSV import, with re-sync
+- Candidate profiles where every value names its source
+- Search, filters, and saved pools
+- CSV export of the current view
+
+Rows with the same email update one applicant. A second spreadsheet can add facts without erasing the first. Filters use the latest value. The profile lists every source.
+
+## What this version does not do
+
+GitHub activity, Codeforces results, practical assessments, side-by-side comparisons, team notes, and other ATS connections are later work. They are not stubbed as scores.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 and create a workspace. Leave “Start with a sample applicant sheet” checked to browse eighteen fictional applicants.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To try a second source on the same people, import `samples/campus-drive-update.csv`. Ananya Iyer’s profile will show both graduation years, each with its sheet.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The database is `data/praxis.db`. Delete that folder to start over.
 
-## Learn More
+## Google Sheets
 
-To learn more about Next.js, take a look at the following resources:
+CSV import works without Google. To connect a live sheet:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. In Google Cloud, create an OAuth client (Web application) and enable the Google Sheets API.
+2. Set the authorized redirect URI to `http://localhost:3000/api/google/callback`.
+3. Copy `.env.example` to `.env.local` and fill in `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `APP_URL`.
+4. Restart the dev server, then connect Google from Sources.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Praxis requests read-only spreadsheet access.
 
-## Deploy on Vercel
+## Checks
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm test
+npm run lint
+```
